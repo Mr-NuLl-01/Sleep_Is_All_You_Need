@@ -1,0 +1,28 @@
+\subsection{When Friday is a coin flip}
+The calendar in (\ref{eq:cost}) assumes that the upgrades arrive on cue. Now let each week independently bring a usable release with probability $p\in[0,1]$. From week $t$ to $t+1$, friction becomes $B_{t+1}=qB_t$ on a release ($0<q\le1$) and $B_{t+1}=B_t$ otherwise. The student sees the current friction before choosing whether to start, and pays $R+B_t+ut$ when she does. She must start by week $T$.
+
+\lead{Stochastic alarm rule.} For $p>0$ and $0<q<1$, before the deadline, waiting is strictly better than starting now exactly when $p(1-q)B_t>u$. Start at the first $B_t\le B^*=u/[p(1-q)]$, or at $T$. Equality permits either action; this rule chooses the earlier date. To see why, let $V_h(b)$ be the minimum expected future bill excluding $R$ and past delay, with $h$ weeks left:
+\[
+ V_0(b)=b,\quad V_h(b)=\min\{b,\ u+pV_{h-1}(qb)+(1-p)V_{h-1}(b)\}.
+\]
+If $b\le B^*$, both possible subsequent states are below or at the threshold. Induction gives $V_{h-1}(qb)=qb$, $V_{h-1}(b)=b$, and the waiting cost minus $b$ equals $u-p(1-q)b\ge0$. If $b>B^*$, waiting one week then starting costs strictly less than $b$; having the option to wait again cannot make it worse. The deadline overrides the rule. With $p=0$ or $q=1$, starting immediately is optimal.
+
+With the parameters in Fig.~1 and $p=1/2$, the threshold is 16 hours. Table~2 enumerates all 16 equally likely four-week release histories. The alarm captures 63.8\% of the possible savings available to an oracle that knows the entire future, compared with 42.6\% for a fixed week-two start. On the one history in sixteen when no release arrives, the alarm owes 42 hours. A two-hour weekly tax for checking rumours (about seventeen minutes a night), applied to the \emph{same} alarm policy, removes its mean saving. If she accounts for that tax in advance, $u'=6$ and $B^*=24$; waking now is optimal, although waiting at equality need not be worse. The phone has not been asked to predict the future.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy ($p=1/2$)& Sleep & Spent & Bill & Worst & Saved \\
+\midrule
+Early bird ($t=0$)&0.00&26.00&26.00&26.0&0.0\%\\
+Fixed calendar ($t=2$)&2.00&15.50&23.50&34.0&42.6\%\\
+Threshold alarm&1.88&14.75&\textbf{22.25}&42.0&\textbf{63.8\%}\\
+FOMO (same alarm, +2 h/wk)&1.88&18.50&26.00&50.0&0.0\%\\
+Oversleeper ($t=4$)&4.00&9.59&25.59&42.0&6.9\%\\
+\midrule
+Hindsight oracle&1.63&13.63&20.13&26.0&100.0\%\\
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\captext{Table 2.}{Exact enumeration, rounded (half-up). Sleep is mean weeks; spent is mean desk and rumour-checking hours; bill adds $u$ times sleep. Worst is the largest bill; saved is the fraction of the $5.875$-hour oracle gap recovered. The oracle breaks ties in favour of the earlier date. All examples are synthetic; see the accompanying script and path table.}
+\end{center}

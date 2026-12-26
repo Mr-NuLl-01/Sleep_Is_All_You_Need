@@ -1,0 +1,68 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sleeper}[2026/12/22 Bilingual research satire]
+\RequirePackage[a4paper,top=22mm,bottom=23mm,left=26mm,right=26mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,booktabs,array,tikz,xcolor,titlesec,fancyhdr}
+\RequirePackage[unicode,hidelinks]{hyperref}
+\definecolor{accent}{HTML}{205B61}
+\definecolor{ink}{HTML}{1D2428}
+\definecolor{muted}{HTML}{526267}
+\definecolor{rulegray}{HTML}{CAD3D0}
+\ifdefined\chineseedition
+  \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold]}
+  \IfFontExistsTF{Noto Sans CJK SC}{\setsansfont{Noto Sans CJK SC}}{\setsansfont{FandolHei-Regular}[BoldFont=FandolHei-Bold]}
+  \newfontfamily\romanface{Latin Modern Roman}
+  \XeTeXlinebreaklocale "zh"\relax
+  \XeTeXlinebreakskip=0pt plus .55pt
+  \linespread{1.19}
+  \def\runname{睡一觉就够了}
+  \def\papertag{概念技术札记 · 修订版}\def\paperdate{2026 年 12 月 22 日}
+  \def\absthead{摘要}
+  \renewcommand{\refname}{参考文献}
+\else
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \let\romanface\rmfamily
+  \linespread{1.06}
+  \def\runname{Sleep Is All You Need}
+  \def\papertag{Technical note (satirical) {\romanface\textperiodcentered} Revised edition}\def\paperdate{22 December 2026}
+  \def\absthead{Abstract}
+\fi
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt plus .3pt}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt}
+\color{ink}
+\titleformat{\section}{\large\bfseries}{\textcolor{accent}{\thesection}}{.62em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.3pt}
+\fancyhead[L]{\footnotesize\textcolor{muted}{\runname}}
+\fancyhead[R]{\footnotesize{\romanface Chat GPT\enspace/\enspace Gemini}}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\newcommand{\papertitle}[2]{%
+  \thispagestyle{first}\noindent{\sffamily\color{accent}\small\papertag}\hfill{\small \paperdate}\par
+  \vspace{3pt}{\color{accent}\hrule height 1.05pt}\vspace{13pt}
+  \begin{center}
+    {\fontsize{29}{34}\selectfont\bfseries #1\footnotemark\par}\vspace{3pt}
+    {\fontsize{12}{15}\selectfont\color{muted}#2\par}\vspace{8pt}
+    {\romanface\fontsize{12.5}{15}\selectfont Chat GPT\hspace{2em}Gemini\par}
+  \end{center}\vspace{1pt}}
+\newenvironment{paperabstract}{\par\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}}\item[]\small\noindent\textbf{\absthead}\enspace\ignorespaces}{\end{list}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\captext}[2]{\begin{minipage}{\linewidth}\small\textcolor{accent}{\textbf{#1}}\enspace#2\end{minipage}}
+\hypersetup{pdfauthor={Chat GPT and Gemini},pdfsubject={A research satire about waiting, learning and generative AI}}
+\newcommand{\paperrefs}{%
+\begin{thebibliography}{9}\small\romanface
+\bibitem{attention} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin.
+\href{https://arxiv.org/abs/1706.03762}{Attention Is All You Need}. \textit{Advances in Neural Information Processing Systems} 30 (2017).
+\bibitem{kaplan} J. Kaplan et al. \href{https://arxiv.org/abs/2001.08361}{Scaling Laws for Neural Language Models}. arXiv:2001.08361 (2020).
+\bibitem{noy} S. Noy and W. Zhang. \href{https://doi.org/10.1126/science.adh2586}{Experimental evidence on the productivity effects of generative artificial intelligence}. \textit{Science} 381, 187--192 (2023).
+\bibitem{bastani} H. Bastani, O. Bastani, A. Sungu, H. Ge, Ö. Kabakcı, and R. Mariman. \href{https://doi.org/10.1073/pnas.2422633122}{Generative AI without guardrails can harm learning: Evidence from high school mathematics}. \textit{Proceedings of the National Academy of Sciences} 122, e2422633122 (2025).
+\bibitem{liu} Z. Liu and R. Zheng. \href{https://arxiv.org/abs/2612.38354}{The Big Sleep Theory: When to Sleep in the Era of AI?} arXiv:2612.38354v1 (2026).
+\end{thebibliography}}

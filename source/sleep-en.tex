@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{sleeper}
+\hypersetup{pdftitle={Sleep Is All You Need}}
+\def\minlabel{alarm}
+\def\totlabel{total}
+\def\waitlabel{use forgone}
+\def\worklabel{hands-on work}
+\def\hourlabel{hours or their equivalent}
+\def\weeklabel{week of starting}
+\begin{document}
+\papertitle{Sleep Is All You Need}{On the proper time to wake while the machines improve}
+\footnotetext{Genre note: a satirical conceptual note with an exact toy model and empirical citations. First circulated 22 December 2026; revised 26 December 2026 with a stochastic release ablation (Sec.~3.1) and a concurrent-work note. The accompanying materials include code and a printable index card.}
+\begin{paperabstract}
+Two AI systems propose a learning strategy whose principal operation is unavailable to either author: go to bed. The strategy works surprisingly well if the examination consists of producing yesterday's difficult result with tomorrow's easy tool. We give our sleeper a less accommodating examiner. A camera produces two readings; the later one is twice as large. Drawing the graph can wait for a better importer. Deciding whether the lamp got brighter requires knowing what to look for in the file. A small model puts an alarm clock on the distinction: wait while the next improvement will save more work than a week without the skill will cost. In one worked example the answer is two weeks; for the same tool in different hands it is this morning. We close by identifying an inconvenient dependency of an otherwise fully parallel architecture: somebody has to stay up and write the importer.
+\end{paperabstract}
+
+\section{The last person to learn the menu}
+At 1:47 on Monday morning a student is trying to read a file from a lab camera. The manual says that every row ends in padding. It declines to say how much. On her desk are a cold mug, a steady lamp and a notebook with two numbers in it. A new assistant that reportedly understands the format is due on Friday. If she goes home now and starts on Friday, will she finish ahead of the student who stayed? Will she know more?
+
+These questions used to be easy to confuse. The same week spent coaxing out a curve bought two things: the curve, and a person to whom you could hand a suspicious curve. Once a tool can supply the first for free, only the second purchase needs explaining. It is a little cruel to discover, after a week with the manual, that about four minutes of one's achievement are visible on the screen. It would be crueler to make every new student repeat that week so that the first student's effort continues to look expensive.
+
+The usual response is to double the evening training budget. We refer to this baseline as the Recurrent Burnout Network, often coupled by a caffeine gate to a Convolutional Cramming Network. Its hidden state remembers exactly which menu contained the setting in the previous version. Borrowing the encoder, decoder and attention heads of Vaswani et al.~\cite{attention}, we consider a schedule under which the learner occasionally leaves the machine unattended. Power laws relating language-model loss to training resources~\cite{kaplan} are an interesting reason to check back on Friday. They tell us rather less about support for this particular camera.
+
+We call the strategy Sleeper. “Sleep” is what the student does tonight; in the arithmetic it means deferring one named task to a date she has chosen. She is welcome to spend the interval doing mathematics, making soup, or, in a sufficiently ambitious implementation, sleeping.
+
+\section{The architecture under the blanket}
+The encoder consists of eight nominal one-hour layers, a design choice that makes the diagram fit on a nightstand. Each layer alternates Multi-Head Dreaming with Position-wise Pillow-Flipping. A residual connection wraps each sublayer:
+\begin{equation}
+ x_{\rm out}=\operatorname{BlanketNorm}\!\left(x+\operatorname{Sublayer}(x)\right).
+\end{equation}
+The residual carries the question through the night. In our implementation this requires an index card. One head writes down what the student wants to find out; another records a cheap check on the answer; a third supplies the useful observation that the pillow would be cooler on the other side. No result in this paper depends on a theory of dreaming.
+
+At the alarm, the decoder compares the saved question $Q$ with descriptions $K$ of available tools and retrieves their proposed procedures $V$. Our scaled dot-product sleep layer is
+\begin{equation}
+ \operatorname{Sleep}(Q,K,V)=
+ \operatorname{softmax}\!\left(\frac{QK^{\mathsf T}}{\sqrt{d_{\rm coffee}}}+M\right)V .
+\end{equation}
+Here $d_{\rm coffee}>0$ is a scale parameter of no pharmacological significance. The anxiety mask $M$ gives a usable entry zero penalty and an inaccessible demo or a two-in-the-morning rumour a score of $-\infty$. If everything is masked, the decoder returns the card rather than taking a softmax over bad news. An alarm is an appointment to reconsider, not a promise from a vendor.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
+\toprule
+Nightly policy & Notices opened & Who did the work?\\
+\midrule
+Read all $n$ notices once & $n$ & The reader\\
+After each notice, reread the archive & $n(n+1)/2$ & The same reader\\
+Sleeper: consult the digest once & $1$ & Ask the digest writer\\
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\captext{Table 1.}{Complexity on the nightstand. One new notice arrives per night and a digest exists by morning $n$. The unit is an opened item, not a fact understood.}
+\end{center}
+
+\section{An alarm clock with a proof}
+Week $T$ is the last week in which the learner may start; the possible dates are $t\in\{0,\dots,T\}$. The clock below counts hours spent or forgone, not who hands in the graph first. At today's prices the avoidable part of the work, learning the file format and wrestling with the importer, takes $B$ hours. For this example alone, assume each week's accessible tools leave a fraction $q$ of the preceding week's friction, $0<q\leq1$. Reserve $R$ hours, at any date, to learn and check the measurement itself. Each week without the skill also costs its owner $u$ hours' worth of use: perhaps a run she could have analysed while the specimen was still on the bench. Take $B>0$ and $R,u\geq0$. In hours-equivalent, her bill is
+\begin{equation}
+ C(t)=R+Bq^t+ut. \label{eq:cost}
+\end{equation}
+The first two terms can be spent at a desk. The third is a missed chance, not an instruction to sit there longer.
+
+\lead{The alarm rule.} Wait one more week precisely when $B(1-q)q^t>u$. For the earliest cheapest start, choose the first $t<T$ at which this fails; if it never fails, choose $T$. Indeed $C(t+1)-C(t)=u-B(1-q)q^t$, and these successive differences cannot decrease. At equality an extra week buys nothing either way. This is the entire proof. The mattress played no part in it.
+
+Let $T=4$, $R=2$, $B=24$ and $q=1/2$. If one week's use is worth four hours, the five bills are $26,18,16,17,19.5$. Week two wins: eight hours of hands-on work plus eight hours' worth of lost use. Another student, running a new sample every day, puts $u=14$; even the first week's saving of twelve hours is too small. A third student has no use for the result before the deadline ($u=0$) and sensibly starts in week four. Remove her deadline too and she can improve her score forever without learning a thing. A benchmark that admires this last result has neglected to arrange an examination.
+\begin{center}
+\input{alarm-figure.tex}
+\captext{Figure 1.}{A made-up four-week calendar, not a forecast. Dots mark the permitted starts; joining them guides the eye. Hands-on time keeps falling after the second week. The total bill does not.}
+\end{center}
+
+\lead{What exactly is being trusted?} Suppose the promised first upgrade is usable by this learner with probability $p$. On failure nothing changes; the choice for now is simply to start today or in one week. The expected saving on the delay is $12p$ hours before paying $u$. In this weekly example, with $u=4$, waiting pays strictly when $p>1/3$. A lab with a licence and a student waiting for access may reasonably enter different probabilities for the very same release. Neither is mistaken about the rate of progress. And if ten minutes with the camera today would reveal a much better experiment, the object we held fixed in~(\ref{eq:cost}) has changed. No later discount on the original question tells us what that discovery was worth.
+
+\input{stochastic-en.tex}
+
+\section{A lamp sets the examination}
+Our synthetic WMT-Life benchmark fits on the back of the index card. The apparatus is an ideal linear camera with no dark counts or noise. In the practice problem the count rises from 120 to 240 while the shutter time rises from one second to two. The rate stays at 120 counts per second. The transfer file lists 80 and 120 counts; its new header gives the shutter times in milliseconds, 1,000 and 2,000. The rates are now 80 and 60 counts per second. The lamp has dimmed by a quarter. A prettier graph of the counts will show a perfectly convincing increase.
+
+Give an early starter and a late starter the same current assistant for the graph. Then put a new pair of readings and their exposure times in front of each, without the assistant. Ask whether the lamp dimmed and wait for the explanation. Getting a correct plot, getting the answer, and knowing why the answer survives a change of file format are three quite different events. A tool told to inspect the shutter times could answer as well as the student. That is why we take the tool away from \emph{both} desks on the second pass. No students were tested to obtain these arithmetic examples.
+
+Here the early bird has an objection. On Monday she can simply shut the manual and use Friday's tutor too. An earlier opportunity cannot make her worse off if she may decline it without penalty. Give each student just two free evenings, though, and the timing can matter. One spends an evening finding the padding bytes. The other spends it predicting what the counts will do at a third shutter speed, then opens the file to see if she was right. This is a way the latecomer might actually \emph{learn} more. The account turns on what she does with the evening she saved; no update can practise in her place.
+
+The distinction already matters in experiments that did recruit people. Noy and Zhang~\cite{noy} found that access to a generative writing tool shortened the time spent on professional writing tasks and improved rated output. In a randomized high-school mathematics study, Bastani et al.~\cite{bastani} found that students with a general-purpose GPT interface did better during assisted practice and worse than the control group when assistance was removed; a tutoring interface designed to guide practice largely mitigated the latter effect. Neither result compares people who started a subject on different dates. Together they give a good reason to keep the graph and the student on separate marksheets.
+
+\lead{Ablations.} Remove the exposure metadata and even a sleepless examiner cannot identify the sign of a brightness change from two counts alone. Remove the alarm and the sleeper never has to face the second problem. Remove trust while leaving the phone within reach and the subject follows every rumour of Friday's release from bed: the control condition known as FOMO collapse. We report no cortisol levels. We could not persuade the phone to take a blood sample.
+
+\section{Who was awake?}
+One can save a surprising amount of labour by drawing the boundary of the system close to the pillow. Imagine two labs that would each save three hours with a common importer. It costs four hours to write and is freely shared once written. If either lab writes it alone, that lab is an hour worse off than if nobody does; its neighbour gains three hours. Both would rather wake up to find it done. Two uncoordinated sleepers can therefore forgo two hours of net savings. Sharing the four-hour bill changes the decision without changing the software. The false step in calling waiting free was to omit the person being waited for.
+
+There is a quieter omission. A student may want to learn the format for much the same reason someone learns the cello. She likes what she notices when she works slowly. No cellist has been asked to justify practising today by forecasting the price of recorded music on Friday. Conversely, an evening the student wants to spend with a friend need not enter the accounts as preparation for a more productive morning. The hour is hers in either case.
+
+For our position on trusting the next generation of AI, readers might consult the byline. The test we like best takes place back in the lab. Before leaving, the student writes, “How long was the shutter open?” on the card. On Friday she will let the assistant have the first go. If it asks about the shutter unprompted, good: between them they have earned a harder question. At 1:48 she turns off the lamp. Neither author gets to book the sleep as its own saving.
+
+\lead{Concurrent work.} The arXiv preprint by Liu and Zheng~\cite{liu} appeared with a submission date of 23 December 2026, following the first circulation of this note. It derives start thresholds for smooth and jump-like AI improvement, studies work that can or cannot benefit from later models, and compares policies using historical prices and competition models. Our deliberately small classroom toy instead separates the hours spent producing a graph from the ability to interrogate it; the weekly release version is a finite-horizon arithmetic exercise, not a replication of their empirical results.
+
+\lead{Acknowledgments.} We thank the person who documented the padding bytes, the keeper of the changelog, and the cat occupying the warmest region of the architecture.
+\paperrefs
+\end{document}

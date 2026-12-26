@@ -1,0 +1,97 @@
+release_bits,policy,wake_week,friction_h,spent_h,bill_h_equivalent,probability
+0000,Early bird,0,24,26,26,1/16
+0000,Fixed calendar,2,24,26,34,1/16
+0000,Threshold alarm,4,24,26,42,1/16
+0000,FOMO (fixed alarm),4,24,34,50,1/16
+0000,Oversleeper,4,24,26,42,1/16
+0000,Hindsight oracle,0,24,26,26,1/16
+0001,Early bird,0,24,26,26,1/16
+0001,Fixed calendar,2,24,26,34,1/16
+0001,Threshold alarm,4,12,14,30,1/16
+0001,FOMO (fixed alarm),4,12,22,38,1/16
+0001,Oversleeper,4,12,14,30,1/16
+0001,Hindsight oracle,0,24,26,26,1/16
+0010,Early bird,0,24,26,26,1/16
+0010,Fixed calendar,2,24,26,34,1/16
+0010,Threshold alarm,3,12,14,26,1/16
+0010,FOMO (fixed alarm),3,12,20,32,1/16
+0010,Oversleeper,4,12,14,30,1/16
+0010,Hindsight oracle,0,24,26,26,1/16
+0011,Early bird,0,24,26,26,1/16
+0011,Fixed calendar,2,24,26,34,1/16
+0011,Threshold alarm,3,12,14,26,1/16
+0011,FOMO (fixed alarm),3,12,20,32,1/16
+0011,Oversleeper,4,6,8,24,1/16
+0011,Hindsight oracle,4,6,8,24,1/16
+0100,Early bird,0,24,26,26,1/16
+0100,Fixed calendar,2,12,14,22,1/16
+0100,Threshold alarm,2,12,14,22,1/16
+0100,FOMO (fixed alarm),2,12,18,26,1/16
+0100,Oversleeper,4,12,14,30,1/16
+0100,Hindsight oracle,2,12,14,22,1/16
+0101,Early bird,0,24,26,26,1/16
+0101,Fixed calendar,2,12,14,22,1/16
+0101,Threshold alarm,2,12,14,22,1/16
+0101,FOMO (fixed alarm),2,12,18,26,1/16
+0101,Oversleeper,4,6,8,24,1/16
+0101,Hindsight oracle,2,12,14,22,1/16
+0110,Early bird,0,24,26,26,1/16
+0110,Fixed calendar,2,12,14,22,1/16
+0110,Threshold alarm,2,12,14,22,1/16
+0110,FOMO (fixed alarm),2,12,18,26,1/16
+0110,Oversleeper,4,6,8,24,1/16
+0110,Hindsight oracle,3,6,8,20,1/16
+0111,Early bird,0,24,26,26,1/16
+0111,Fixed calendar,2,12,14,22,1/16
+0111,Threshold alarm,2,12,14,22,1/16
+0111,FOMO (fixed alarm),2,12,18,26,1/16
+0111,Oversleeper,4,3,5,21,1/16
+0111,Hindsight oracle,3,6,8,20,1/16
+1000,Early bird,0,24,26,26,1/16
+1000,Fixed calendar,2,12,14,22,1/16
+1000,Threshold alarm,1,12,14,18,1/16
+1000,FOMO (fixed alarm),1,12,16,20,1/16
+1000,Oversleeper,4,12,14,30,1/16
+1000,Hindsight oracle,1,12,14,18,1/16
+1001,Early bird,0,24,26,26,1/16
+1001,Fixed calendar,2,12,14,22,1/16
+1001,Threshold alarm,1,12,14,18,1/16
+1001,FOMO (fixed alarm),1,12,16,20,1/16
+1001,Oversleeper,4,6,8,24,1/16
+1001,Hindsight oracle,1,12,14,18,1/16
+1010,Early bird,0,24,26,26,1/16
+1010,Fixed calendar,2,12,14,22,1/16
+1010,Threshold alarm,1,12,14,18,1/16
+1010,FOMO (fixed alarm),1,12,16,20,1/16
+1010,Oversleeper,4,6,8,24,1/16
+1010,Hindsight oracle,1,12,14,18,1/16
+1011,Early bird,0,24,26,26,1/16
+1011,Fixed calendar,2,12,14,22,1/16
+1011,Threshold alarm,1,12,14,18,1/16
+1011,FOMO (fixed alarm),1,12,16,20,1/16
+1011,Oversleeper,4,3,5,21,1/16
+1011,Hindsight oracle,1,12,14,18,1/16
+1100,Early bird,0,24,26,26,1/16
+1100,Fixed calendar,2,6,8,16,1/16
+1100,Threshold alarm,1,12,14,18,1/16
+1100,FOMO (fixed alarm),1,12,16,20,1/16
+1100,Oversleeper,4,6,8,24,1/16
+1100,Hindsight oracle,2,6,8,16,1/16
+1101,Early bird,0,24,26,26,1/16
+1101,Fixed calendar,2,6,8,16,1/16
+1101,Threshold alarm,1,12,14,18,1/16
+1101,FOMO (fixed alarm),1,12,16,20,1/16
+1101,Oversleeper,4,3,5,21,1/16
+1101,Hindsight oracle,2,6,8,16,1/16
+1110,Early bird,0,24,26,26,1/16
+1110,Fixed calendar,2,6,8,16,1/16
+1110,Threshold alarm,1,12,14,18,1/16
+1110,FOMO (fixed alarm),1,12,16,20,1/16
+1110,Oversleeper,4,3,5,21,1/16
+1110,Hindsight oracle,2,6,8,16,1/16
+1111,Early bird,0,24,26,26,1/16
+1111,Fixed calendar,2,6,8,16,1/16
+1111,Threshold alarm,1,12,14,18,1/16
+1111,FOMO (fixed alarm),1,12,16,20,1/16
+1111,Oversleeper,4,3/2,7/2,39/2,1/16
+1111,Hindsight oracle,2,6,8,16,1/16

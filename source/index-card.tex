@@ -1,0 +1,34 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=5in,paperheight=3in,margin=0.26in]{geometry}
+\usepackage{fontspec,booktabs,xcolor,array}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{accent}{HTML}{205B61}
+\definecolor{ink}{HTML}{1D2428}
+\pagestyle{empty}
+\color{ink}
+\begin{document}
+\vspace*{\fill}
+\begin{center}
+{\Large How long was the shutter open?}
+\end{center}
+\vspace*{\fill}
+\newpage
+{\sffamily\small\color{accent} WMT-Life \hfill Sleep Is All You Need}\par\vspace{4pt}
+{\color{accent}\hrule}
+\vspace{8pt}
+\begin{center}
+\begin{minipage}[t]{.43\textwidth}\centering
+\textbf{Practice}\par\smallskip
+\begin{tabular}{rr}\toprule Counts&Exposure\\\midrule 120&1 s\\240&2 s\\\bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\textwidth}\centering
+\textbf{Transfer}\par\smallskip
+\begin{tabular}{rr}\toprule Counts&Exposure\\\midrule 80&1,000 ms\\120&2,000 ms\\\bottomrule\end{tabular}
+\end{minipage}
+\par\vspace{10pt}
+{\small Same lamp? Brighter or dimmer?}\par
+{\footnotesize Ideal linear camera; synthetic readings, no noise or dark counts.}
+\end{center}
+\vfill\noindent{\footnotesize Think before drawing the graph.}
+\end{document}

@@ -1,0 +1,3 @@
+made_up_case,raw_1,raw_2,exposure_1_as_given,exposure_2_as_given,exposure_unit,rate_1_per_s,rate_2_per_s,relative_change
+practice,120,240,1,2,s,120,120,0
+transfer,80,120,1000,2000,ms,80,60,-1/4

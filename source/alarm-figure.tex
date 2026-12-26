@@ -1,0 +1,19 @@
+\input{coordinates.tex}
+\begin{center}
+\begin{tikzpicture}[x=0.170\linewidth,y=.105cm,font=\footnotesize]
+\foreach \v in {0,8,16,24}{\draw[rulegray,thin] (0,\v)--(4.45,\v);\node[anchor=east,text=muted] at (-.06,\v){\v};}
+\foreach \i in {0,...,4}{\node[anchor=north,text=muted] at (\i,-.35){\i};}
+\draw[muted] (0,0)--(0,28);
+\draw[accent,line width=1.2pt] plot coordinates{\costPoints};
+\foreach \i/\v in {0/26,1/18,2/16,3/17,4/19.5}{\fill[accent] (\i,\v) circle[radius=1.6pt];}
+\draw[ink,densely dashed,thick] plot coordinates{\directPoints};
+\draw[muted,dotted,line width=.95pt] plot coordinates{\delayPoints};
+\draw[accent,thick,fill=white] (2,16) circle[radius=2.7pt];\fill[accent] (2,16) circle[radius=1pt];
+\node[anchor=south,text=muted] at (2.16,17.15){\minlabel};
+\node[anchor=west,text=accent] at (4.04,20.0){\totlabel};
+\node[anchor=west,text=muted] at (4.04,15.3){\waitlabel};
+\node[anchor=west,text=ink] at (4.04,3.5){\worklabel};
+\node[anchor=south west,text=muted] at (-.03,28){\hourlabel};
+\node[anchor=north,text=muted] at (2,-3.35){\weeklabel};
+\end{tikzpicture}
+\end{center}
